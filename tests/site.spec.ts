@@ -28,7 +28,7 @@ for (const width of [360, 768, 1280]) {
           .analyze()
       ).violations,
     ).toEqual([]);
-    await expect(page.locator("form")).toHaveCount(0);
+    await expect(page.locator("main form:not(.formulario-form)")).toHaveCount(0);
     await expect(
       page.getByRole("link", { name: "Solicita una cotización" }),
     ).toHaveCount(0);

@@ -1,0 +1,41 @@
+/* Formulario por pasos: una pregunta por pantalla, con movimiento reducido estático. */
+.formulario { max-width: 760px; }
+.formulario-progreso { height: 4px; border-radius: 999px; background: var(--adpa-superficie); overflow: hidden; }
+.formulario-progreso span { display: block; height: 100%; width: 0; background: var(--adpa-cta); transition: width 0.3s ease-out; }
+.formulario-contador { margin-top: 0.75rem; font-size: 14px; color: var(--adpa-texto-secundario); }
+.formulario-paso { border: 0; margin: 0; padding: 0; min-width: 0; margin-top: 2rem; }
+.formulario-pregunta { font-family: var(--fuente-titulos); font-size: clamp(1.75rem, 4vw, 2.5rem); font-weight: 800; line-height: 1.15; color: var(--adpa-texto); padding: 0; }
+.formulario-pregunta:focus { outline: none; }
+.formulario-opcional { font-family: var(--fuente-texto); font-size: 14px; font-weight: 500; color: var(--adpa-texto-secundario); margin-left: 0.5rem; }
+.formulario-campo {
+  display: block; width: 100%; min-height: 56px; margin-top: 1.5rem; padding: 0.875rem 1.125rem;
+  border: 1.5px solid var(--adpa-nube); border-radius: 16px; background: var(--adpa-superficie);
+  color: var(--adpa-texto); font-size: 18px;
+}
+textarea.formulario-campo { min-height: 8rem; resize: vertical; }
+.formulario-campo::placeholder { color: var(--adpa-texto-secundario); opacity: 1; }
+.formulario-campo:focus-visible { outline: 3px solid var(--adpa-texto); outline-offset: 2px; }
+.formulario-campo[aria-invalid="true"] { border-color: #ffb4a8; }
+.formulario-telefono { display: flex; align-items: center; gap: 0.75rem; }
+.formulario-telefono .formulario-campo { flex: 1; margin-top: 1.5rem; }
+.formulario-prefijo { margin-top: 1.5rem; font-size: 18px; font-weight: 600; color: var(--adpa-texto-secundario); }
+.formulario-contador-texto { margin-top: 0.5rem; font-size: 13px; color: var(--adpa-texto-secundario); text-align: right; }
+.formulario-opciones { display: grid; gap: 0.75rem; margin-top: 1.5rem; }
+.formulario-opcion {
+  display: flex; align-items: center; gap: 0.875rem; min-height: 56px; padding: 0.875rem 1.125rem;
+  border: 1.5px solid var(--adpa-nube); border-radius: 16px; cursor: pointer; font-size: 18px;
+  color: var(--adpa-texto); background: transparent;
+}
+.formulario-opcion:hover { background: var(--adpa-superficie); }
+.formulario-opcion:has(input:checked) { border-color: var(--adpa-cta); background: var(--adpa-superficie); }
+.formulario-opcion input { width: 20px; height: 20px; accent-color: var(--adpa-cta); }
+.formulario-consentimiento { display: flex; gap: 0.875rem; align-items: flex-start; font-size: 17px; color: var(--adpa-texto-secundario); cursor: pointer; margin-top: 1.5rem; }
+.formulario-consentimiento input { width: 22px; height: 22px; margin-top: 3px; accent-color: var(--adpa-cta); }
+.formulario-error { margin-top: 1.5rem; font-size: 16px; font-weight: 600; color: #ffb4a8; }
+.formulario-nav { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 2.5rem; }
+.formulario-trampa { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.formulario-exito { margin-top: 2rem; }
+.formulario-exito:focus { outline: none; }
+@media (prefers-reduced-motion: reduce) {
+  .formulario-progreso span { transition: none; }
+}

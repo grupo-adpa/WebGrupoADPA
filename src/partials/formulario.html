@@ -1,0 +1,82 @@
+<div class="formulario" data-formulario data-version-aviso="__VERSION_AVISO__">
+  <form class="formulario-form" novalidate>
+    <div class="formulario-progreso" aria-hidden="true"><span data-progreso></span></div>
+    <p class="formulario-contador" aria-live="polite"><span data-paso-actual>1</span> de <span data-paso-total>1</span></p>
+    <div class="formulario-error" role="alert" data-error hidden></div>
+
+    <fieldset class="formulario-paso" data-paso="interes">
+      <legend class="formulario-pregunta" tabindex="-1">¿Qué necesitas?</legend>
+      <div class="formulario-opciones">
+        <label class="formulario-opcion"><input type="radio" name="interes" value="construccion"><span>Construcción y remodelación</span></label>
+        <label class="formulario-opcion"><input type="radio" name="interes" value="soporte_tecnico"><span>Soporte técnico y asesoramiento</span></label>
+        <label class="formulario-opcion"><input type="radio" name="interes" value="otro"><span>Otra consulta</span></label>
+      </div>
+    </fieldset>
+
+    <fieldset class="formulario-paso" data-paso="nombre" hidden>
+      <legend class="formulario-pregunta" tabindex="-1">¿Cómo te llamas?</legend>
+      <label class="sr-only" for="formulario-nombre">Nombre</label>
+      <input id="formulario-nombre" class="formulario-campo" name="nombre" type="text" autocomplete="name" maxlength="120" placeholder="Tu nombre">
+    </fieldset>
+
+    <fieldset class="formulario-paso" data-paso="telefono" hidden>
+      <legend class="formulario-pregunta" tabindex="-1">¿A qué número te escribimos?</legend>
+      <div class="formulario-telefono">
+        <span class="formulario-prefijo" aria-hidden="true">+504</span>
+        <label class="sr-only" for="formulario-telefono">Teléfono de ocho dígitos</label>
+        <input id="formulario-telefono" class="formulario-campo" name="telefono" type="tel" inputmode="numeric" autocomplete="tel-national" maxlength="9" placeholder="0000-0000">
+      </div>
+    </fieldset>
+
+    <fieldset class="formulario-paso" data-paso="forma" hidden>
+      <legend class="formulario-pregunta" tabindex="-1">¿Cómo prefieres que te contactemos?</legend>
+      <div class="formulario-opciones">
+        <label class="formulario-opcion"><input type="radio" name="forma_contacto" value="whatsapp"><span>WhatsApp</span></label>
+        <label class="formulario-opcion"><input type="radio" name="forma_contacto" value="llamada"><span>Llamada</span></label>
+        <label class="formulario-opcion"><input type="radio" name="forma_contacto" value="correo"><span>Correo</span></label>
+      </div>
+    </fieldset>
+
+    <fieldset class="formulario-paso" data-paso="correo" hidden>
+      <legend class="formulario-pregunta" tabindex="-1">¿Cuál es tu correo?</legend>
+      <label class="sr-only" for="formulario-correo">Correo</label>
+      <input id="formulario-correo" class="formulario-campo" name="correo" type="email" autocomplete="email" maxlength="254" placeholder="tu@correo.com">
+    </fieldset>
+
+    <fieldset class="formulario-paso" data-paso="ciudad" hidden>
+      <legend class="formulario-pregunta" tabindex="-1">¿En qué ciudad está el trabajo? <span class="formulario-opcional">Opcional</span></legend>
+      <label class="sr-only" for="formulario-ciudad">Ciudad</label>
+      <input id="formulario-ciudad" class="formulario-campo" name="ciudad" type="text" autocomplete="address-level2" maxlength="80" placeholder="Por ejemplo, Tegucigalpa">
+    </fieldset>
+
+    <fieldset class="formulario-paso" data-paso="mensaje" hidden>
+      <legend class="formulario-pregunta" tabindex="-1">Cuéntanos un poco más <span class="formulario-opcional">Opcional</span></legend>
+      <label class="sr-only" for="formulario-mensaje">Mensaje</label>
+      <textarea id="formulario-mensaje" class="formulario-campo" name="mensaje" rows="4" maxlength="1000" placeholder="Qué necesitas, en tus palabras"></textarea>
+      <p class="formulario-contador-texto" data-contador-mensaje>0 / 1000</p>
+    </fieldset>
+
+    <fieldset class="formulario-paso" data-paso="consentimiento" hidden>
+      <legend class="formulario-pregunta" tabindex="-1">Último paso</legend>
+      <label class="formulario-consentimiento">
+        <input type="checkbox" name="consentimiento">
+        <span>Acepto que Grupo ADPA use mis datos para responder esta solicitud, según el <a class="underline" href="/privacidad.html">aviso de privacidad</a>.</span>
+      </label>
+    </fieldset>
+
+    <div class="formulario-trampa" aria-hidden="true">
+      <label>No escribas aquí <input type="text" name="sitio_web" tabindex="-1" autocomplete="off"></label>
+    </div>
+
+    <div class="formulario-nav">
+      <button type="button" class="btn-outline" data-atras hidden>Atrás</button>
+      <button type="button" class="btn-primary" data-siguiente>Continuar</button>
+      <button type="submit" class="btn-primary" data-enviar hidden>Enviar solicitud</button>
+    </div>
+  </form>
+
+  <div class="formulario-exito" data-exito hidden tabindex="-1">
+    <h3 class="heading">Recibimos tu solicitud</h3>
+    <p class="mt-4 text-lg text-nube">Te escribiremos por el medio que elegiste. Gracias por confiar en Grupo ADPA.</p>
+  </div>
+</div>

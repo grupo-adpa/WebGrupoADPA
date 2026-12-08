@@ -13,6 +13,11 @@ if (flag !== undefined && flag !== "true" && flag !== "false") {
   throw new Error("INVUE_ACTIVA debe ser true o false");
 }
 const invueActiva = flag === undefined ? site.INVUE_ACTIVA : flag === "true";
+const formFlag = process.env.FORMULARIO_ACTIVO;
+if (formFlag !== undefined && formFlag !== "true" && formFlag !== "false") {
+  throw new Error("FORMULARIO_ACTIVO debe ser true o false");
+}
+const formularioActivo = formFlag === undefined ? site.FORMULARIO_ACTIVO : formFlag === "true";
 export default defineConfig({
   plugins: [
     tailwindcss(),
@@ -63,6 +68,12 @@ export default defineConfig({
             readFileSync("src/partials/footer.html", "utf8"),
           );
         const values: Record<string, string> = {
+          FORMULARIO: formularioActivo
+            ? readFileSync("src/partials/formulario.html", "utf8").replace(
+                "__VERSION_AVISO__",
+                site.legal.privacyVersion,
+              )
+            : "",
           // InVue fuera del menú hasta publicarlo; la página /invue sigue por URL cuando INVUE_ACTIVA=true.
           INVUE_NAV_DESKTOP: "",
           INVUE_NAV_MOBILE: "",

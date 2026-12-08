@@ -1,4 +1,5 @@
 import "./style.css";
+import "./efectos.css";
 import { initSignatureBackground } from "./signature-background";
 import {
   Smartphone,
@@ -26,6 +27,28 @@ import {
 import { site, whatsappUrl, emailUrl } from "./config";
 
 initSignatureBackground();
+
+function initPasos() {
+  const wrap = document.querySelector<HTMLElement>(".pasos-wrap");
+  if (!wrap) return;
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (reduce || !("IntersectionObserver" in window)) {
+    wrap.classList.add("en-vista");
+    return;
+  }
+  const observer = new IntersectionObserver(
+    (entries) => {
+      if (entries.some((entry) => entry.isIntersecting)) {
+        wrap.classList.add("en-vista");
+        observer.disconnect();
+      }
+    },
+    { threshold: 0.3 },
+  );
+  observer.observe(wrap);
+}
+document.documentElement.classList.add("js");
+initPasos();
 createIcons({
   icons: {
     Smartphone,

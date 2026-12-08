@@ -122,8 +122,7 @@
           id="construction-grid"
           class="grid gap-4 md:grid-cols-2 xl:grid-cols-3"
         >
-          <article
-            class="photo-placeholder relative flex min-h-[480px] flex-col justify-between overflow-hidden rounded-3xl p-6 text-white md:row-span-2"
+          <article class="tarjeta photo-placeholder relative flex min-h-[480px] flex-col justify-between overflow-hidden rounded-3xl p-6 text-white md:row-span-2"
           >
             <div
               class="photo-veil pointer-events-none absolute inset-0"
@@ -139,8 +138,7 @@
               </p>
             </div>
           </article>
-          <article
-            class="photo-placeholder relative flex min-h-[280px] flex-col justify-between overflow-hidden rounded-3xl p-6 text-white"
+          <article class="tarjeta photo-placeholder relative flex min-h-[280px] flex-col justify-between overflow-hidden rounded-3xl p-6 text-white"
           >
             <div
               class="photo-veil pointer-events-none absolute inset-0"
@@ -157,8 +155,7 @@
               </p>
             </div>
           </article>
-          <article
-            class="photo-placeholder relative flex min-h-[280px] flex-col justify-between overflow-hidden rounded-3xl p-6 text-white"
+          <article class="tarjeta photo-placeholder relative flex min-h-[280px] flex-col justify-between overflow-hidden rounded-3xl p-6 text-white"
           >
             <div
               class="photo-veil pointer-events-none absolute inset-0"
@@ -175,7 +172,7 @@
               </p>
             </div>
           </article>
-          <article class="rounded-3xl bg-marino p-6 text-white">
+          <article class="tarjeta rounded-3xl bg-marino p-6 text-white">
             <h3 class="text-[22px]">Acabados</h3>
             <p class="mt-3 text-nube">
               Pintura de paredes interiores y exteriores, resane y pisos
@@ -186,8 +183,7 @@
               Revestimientos: mano de obra, con visita previa para cotizar.
             </p>
           </article>
-          <article
-            class="flex min-h-[240px] flex-col justify-between gap-8 rounded-3xl bg-teal p-6 text-marino"
+          <article class="tarjeta flex min-h-[240px] flex-col justify-between gap-8 rounded-3xl bg-teal p-6 text-marino"
           >
             <h3 class="text-[24px]">¿Tienes un proyecto en mente?</h3>
             <a class="btn-primary" data-whatsapp="general" href="__WA_GENERAL__"
@@ -236,8 +232,7 @@
               para tu espacio.
             </p>
             <div class="mt-10 grid gap-4 sm:grid-cols-2">
-              <article
-                class="flex items-start gap-4 rounded-[20px] border border-white/12 bg-white/6 p-5"
+              <article class="tarjeta flex items-start gap-4 rounded-[20px] border border-white/12 bg-white/6 p-5"
               >
                 <span
                   class="flex size-11 shrink-0 items-center justify-center rounded-full bg-teal text-marino"
@@ -252,8 +247,7 @@
                   </p>
                 </div>
               </article>
-              <article
-                class="flex items-start gap-4 rounded-[20px] border border-white/12 bg-white/6 p-5"
+              <article class="tarjeta flex items-start gap-4 rounded-[20px] border border-white/12 bg-white/6 p-5"
               >
                 <span
                   class="flex size-11 shrink-0 items-center justify-center rounded-full bg-teal text-marino"
@@ -269,8 +263,7 @@
                   </p>
                 </div>
               </article>
-              <article
-                class="flex items-start gap-4 rounded-[20px] border border-white/12 bg-white/6 p-5"
+              <article class="tarjeta flex items-start gap-4 rounded-[20px] border border-white/12 bg-white/6 p-5"
               >
                 <span
                   class="flex size-11 shrink-0 items-center justify-center rounded-full bg-teal text-marino"
@@ -286,8 +279,7 @@
                   </p>
                 </div>
               </article>
-              <article
-                class="flex items-start gap-4 rounded-[20px] border border-white/12 bg-white/6 p-5"
+              <article class="tarjeta flex items-start gap-4 rounded-[20px] border border-white/12 bg-white/6 p-5"
               >
                 <span
                   class="flex size-11 shrink-0 items-center justify-center rounded-full bg-teal text-marino"
@@ -329,7 +321,7 @@
           Algunos trabajos de Grupo ADPA
         </h2>
         <div class="mt-10 grid gap-8 md:grid-cols-3">
-          <article>
+          <article class="tarjeta">
             <div
               class="photo-placeholder relative overflow-hidden rounded-3xl aspect-[4/3]"
             >
@@ -345,7 +337,7 @@
               En casas y en comercios.
             </p>
           </article>
-          <article>
+          <article class="tarjeta">
             <div
               class="photo-placeholder relative overflow-hidden rounded-3xl aspect-[4/3]"
             >
@@ -362,7 +354,7 @@
               de aires acondicionados.
             </p>
           </article>
-          <article>
+          <article class="tarjeta">
             <div
               class="photo-placeholder relative overflow-hidden rounded-3xl aspect-[4/3]"
             >
@@ -384,11 +376,11 @@
       <section class="section-space bg-superficie-alta" aria-labelledby="steps-title">
         <div class="shell">
           <h2 id="steps-title" class="heading">Así trabajamos</h2>
-          <ol class="mt-10 grid gap-4 md:grid-cols-2 xl:grid-cols-4">
-            <li class="rounded-3xl p-7 bg-superficie text-texto">
+          <div class="pasos-wrap relative mt-10"><span class="pasos-linea" aria-hidden="true"></span><ol class="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
+            <li class="paso rounded-3xl p-7 bg-superficie text-texto">
               <span
                 aria-hidden="true"
-                class="font-heading text-4xl font-extrabold text-acento"
+                class="paso-num font-heading text-4xl font-extrabold text-acento"
                 >01</span
               >
               <h3 class="mt-4 text-[22px]">Nos escribes</h3>
@@ -396,10 +388,10 @@
                 Por WhatsApp o correo, con lo que necesitas.
               </p>
             </li>
-            <li class="rounded-3xl p-7 bg-superficie text-texto">
+            <li class="paso rounded-3xl p-7 bg-superficie text-texto">
               <span
                 aria-hidden="true"
-                class="font-heading text-4xl font-extrabold text-acento"
+                class="paso-num font-heading text-4xl font-extrabold text-acento"
                 >02</span
               >
               <h3 class="mt-4 text-[22px]">Visitamos y evaluamos</h3>
@@ -407,10 +399,10 @@
                 Revisamos el espacio y el alcance del trabajo.
               </p>
             </li>
-            <li class="rounded-3xl p-7 bg-superficie text-texto">
+            <li class="paso rounded-3xl p-7 bg-superficie text-texto">
               <span
                 aria-hidden="true"
-                class="font-heading text-4xl font-extrabold text-acento"
+                class="paso-num font-heading text-4xl font-extrabold text-acento"
                 >03</span
               >
               <h3 class="mt-4 text-[22px]">Cotización por escrito</h3>
@@ -418,16 +410,16 @@
                 Precio y plazos claros antes de empezar.
               </p>
             </li>
-            <li class="rounded-3xl p-7 bg-marino text-white">
+            <li class="paso rounded-3xl p-7 bg-marino text-white">
               <span
                 aria-hidden="true"
-                class="font-heading text-4xl font-extrabold text-teal-claro"
+                class="paso-num font-heading text-4xl font-extrabold text-teal-claro"
                 >04</span
               >
               <h3 class="mt-4 text-[22px]">Ejecución y entrega</h3>
               <p class="mt-3 text-nube">Un solo equipo de principio a fin.</p>
             </li>
-          </ol>
+          </ol></div>
         </div>
       </section>
       <section

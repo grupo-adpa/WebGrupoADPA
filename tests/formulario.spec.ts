@@ -5,7 +5,7 @@ function formulario(page: Page) {
 }
 
 async function abrir(page: Page) {
-  await page.goto("/");
+  await page.goto("/contacto.html");
   test.skip(
     (await page.locator("[data-formulario]").count()) === 0,
     "Formulario desactivado: compilar con FORMULARIO_ACTIVO=true",
@@ -14,7 +14,8 @@ async function abrir(page: Page) {
 }
 
 async function llenarHastaConsentimiento(page: Page, forma = "WhatsApp") {
-  await formulario(page).getByLabel("Servicio", { exact: true }).selectOption("Soporte técnico de equipos");
+  await formulario(page).locator("summary", { hasText: "Soporte técnico y asesoría" }).click();
+  await formulario(page).getByText("Soporte técnico de equipos", { exact: true }).click();
   await formulario(page).getByLabel("Nombre", { exact: true }).fill("Ana Prueba");
   await page.keyboard.press("Enter");
   await formulario(page).getByLabel("Teléfono de ocho dígitos").fill("99990002");
@@ -63,7 +64,8 @@ test("teléfono incompleto: no avanza y explica qué falta", async ({ page }) =>
     await ruta.fulfill({ status: 201, contentType: "application/json", body: "{}" });
   });
   await abrir(page);
-  await formulario(page).getByLabel("Servicio", { exact: true }).selectOption("Pintura");
+  await formulario(page).locator("summary", { hasText: "Construcción y remodelación" }).click();
+  await formulario(page).getByText("Pintura", { exact: true }).click();
   await formulario(page).getByLabel("Nombre", { exact: true }).fill("Ana Prueba");
   await page.keyboard.press("Enter");
   await formulario(page).getByLabel("Teléfono de ocho dígitos").fill("9999");

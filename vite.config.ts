@@ -52,7 +52,7 @@ export default defineConfig({
         this.emitFile({
           type: "asset",
           fileName: "sitemap.xml",
-          source: `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>${site.url}/</loc></url>${invueActiva ? `<url><loc>${site.url}/invue</loc></url>` : ""}</urlset>\n`,
+          source: `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>${site.url}/</loc></url><url><loc>${site.url}/contacto.html</loc></url>${invueActiva ? `<url><loc>${site.url}/invue</loc></url>` : ""}</urlset>\n`,
         });
       },
       async closeBundle() {
@@ -111,6 +111,7 @@ export default defineConfig({
         "privacidad.html",
         "terminos.html",
         "404.html",
+        "contacto.html",
         ...(invueActiva ? ["invue.html"] : []),
       ],
     },

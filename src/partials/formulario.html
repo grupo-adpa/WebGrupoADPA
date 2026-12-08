@@ -6,34 +6,52 @@
 
     <fieldset class="formulario-paso" data-paso="interes">
       <legend class="formulario-pregunta" tabindex="-1">¿Qué servicio te interesa?</legend>
-      <label class="sr-only" for="formulario-servicio">Servicio</label>
-      <select id="formulario-servicio" class="formulario-campo formulario-select" name="servicio">
-        <option value="">Elige un servicio</option>
-        <optgroup label="Construcción y remodelación" data-categoria="construccion">
-          <option>Pintura</option>
-          <option>Tabla yeso</option>
-          <option>Obra civil</option>
-          <option>Electricidad</option>
-          <option>Aire acondicionado</option>
-          <option>Muebles a medida</option>
-          <option>Limpieza de espacios</option>
-          <option>Fontanería</option>
-          <option>Revestimientos</option>
-        </optgroup>
-        <optgroup label="Soporte técnico y asesoramiento" data-categoria="soporte_tecnico">
-          <option>Alarmas y video seguridad</option>
-          <option>Soporte técnico de equipos</option>
-          <option>Asesoramientos</option>
-          <option>Equipos inteligentes</option>
-          <option>Equipos de conectividad</option>
-          <option>Instalación de software</option>
-          <option>Migración de datos</option>
-          <option>Equipos audiovisuales</option>
-        </optgroup>
-        <optgroup label="Otra" data-categoria="otro">
-          <option>Otra consulta</option>
-        </optgroup>
-      </select>
+      <div class="formulario-categorias">
+      <details class="formulario-categoria" data-categoria="construccion">
+        <summary class="formulario-categoria-cabecera">
+          <span class="formulario-categoria-texto"><span class="formulario-categoria-titulo">Construcción y remodelación</span><span class="formulario-categoria-sub">Obra y acabados</span></span>
+          <span class="formulario-categoria-cuenta">9</span>
+          <span class="formulario-categoria-flecha" aria-hidden="true"></span>
+        </summary>
+        <div class="formulario-categoria-lista" role="radiogroup" aria-label="Construcción y remodelación">
+            <label class="formulario-sub"><input type="radio" name="servicio" value="Pintura"><span>Pintura</span></label>
+            <label class="formulario-sub"><input type="radio" name="servicio" value="Tabla yeso"><span>Tabla yeso</span></label>
+            <label class="formulario-sub"><input type="radio" name="servicio" value="Obra civil"><span>Obra civil</span></label>
+            <label class="formulario-sub"><input type="radio" name="servicio" value="Electricidad"><span>Electricidad</span></label>
+            <label class="formulario-sub"><input type="radio" name="servicio" value="Aire acondicionado"><span>Aire acondicionado</span></label>
+            <label class="formulario-sub"><input type="radio" name="servicio" value="Muebles a medida"><span>Muebles a medida</span></label>
+            <label class="formulario-sub"><input type="radio" name="servicio" value="Limpieza de espacios"><span>Limpieza de espacios</span></label>
+            <label class="formulario-sub"><input type="radio" name="servicio" value="Fontanería"><span>Fontanería</span></label>
+            <label class="formulario-sub"><input type="radio" name="servicio" value="Revestimientos"><span>Revestimientos</span></label>
+        </div>
+      </details>
+      <details class="formulario-categoria" data-categoria="soporte_tecnico">
+        <summary class="formulario-categoria-cabecera">
+          <span class="formulario-categoria-texto"><span class="formulario-categoria-titulo">Seguridad y automatización</span><span class="formulario-categoria-sub">Cámaras, alarmas y casa inteligente</span></span>
+          <span class="formulario-categoria-cuenta">3</span>
+          <span class="formulario-categoria-flecha" aria-hidden="true"></span>
+        </summary>
+        <div class="formulario-categoria-lista" role="radiogroup" aria-label="Seguridad y automatización">
+            <label class="formulario-sub"><input type="radio" name="servicio" value="Alarmas y video seguridad"><span>Alarmas y video seguridad</span></label>
+            <label class="formulario-sub"><input type="radio" name="servicio" value="Equipos inteligentes"><span>Equipos inteligentes</span></label>
+            <label class="formulario-sub"><input type="radio" name="servicio" value="Equipos audiovisuales"><span>Equipos audiovisuales</span></label>
+        </div>
+      </details>
+      <details class="formulario-categoria" data-categoria="soporte_tecnico">
+        <summary class="formulario-categoria-cabecera">
+          <span class="formulario-categoria-texto"><span class="formulario-categoria-titulo">Soporte técnico y asesoría</span><span class="formulario-categoria-sub">Equipos, redes y compras</span></span>
+          <span class="formulario-categoria-cuenta">5</span>
+          <span class="formulario-categoria-flecha" aria-hidden="true"></span>
+        </summary>
+        <div class="formulario-categoria-lista" role="radiogroup" aria-label="Soporte técnico y asesoría">
+            <label class="formulario-sub"><input type="radio" name="servicio" value="Soporte técnico de equipos"><span>Soporte técnico de equipos</span></label>
+            <label class="formulario-sub"><input type="radio" name="servicio" value="Equipos de conectividad"><span>Equipos de conectividad</span></label>
+            <label class="formulario-sub"><input type="radio" name="servicio" value="Instalación de software"><span>Instalación de software</span></label>
+            <label class="formulario-sub"><input type="radio" name="servicio" value="Migración de datos"><span>Migración de datos</span></label>
+            <label class="formulario-sub"><input type="radio" name="servicio" value="Asesoramientos"><span>Asesoramientos</span></label>
+        </div>
+      </details>
+      </div>
     </fieldset>
 
     <fieldset class="formulario-paso" data-paso="nombre" hidden>

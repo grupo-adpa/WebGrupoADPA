@@ -34,9 +34,9 @@ test.describe("medición propia", () => {
   test("ningún evento contiene texto escrito por el visitante ni datos del formulario", async ({ page }) => {
     const solicitudes: Request[] = [];
     page.on("request", (r) => solicitudes.push(r));
-    await page.goto("/");
+    await page.goto("/contacto.html");
     test.skip((await page.locator("[data-formulario]").count()) === 0, "Compilar también con FORMULARIO_ACTIVO=true");
-    await page.locator("[data-formulario] select").click();
+    await page.locator("[data-formulario] summary").first().click();
     await vaciarCola(page);
     for (const r of eventosDe(solicitudes)) {
       const texto = r.postData() ?? "";

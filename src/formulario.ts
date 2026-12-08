@@ -39,10 +39,10 @@ const PASO_DE_CAMPO: Record<string, string> = {
 function leer(form: HTMLFormElement): Datos {
   const fd = new FormData(form);
   const t = (k: string) => String(fd.get(k) ?? "").trim();
-  const seleccion = form.querySelector<HTMLSelectElement>('select[name="servicio"]');
-  const grupo = seleccion?.selectedOptions[0]?.parentElement as HTMLOptGroupElement | null | undefined;
+  const marcado = form.querySelector<HTMLInputElement>('input[name="servicio"]:checked');
+  const categoria = marcado?.closest<HTMLElement>("[data-categoria]");
   return {
-    interes: grupo?.dataset.categoria ?? "",
+    interes: categoria?.dataset.categoria ?? "",
     servicio: t("servicio"),
     nombre: t("nombre"),
     telefono: t("telefono"),
@@ -256,16 +256,10 @@ export function initFormulario(): void {
   btnAtras?.addEventListener("click", atras);
 
   formEl.addEventListener("change", (ev) => {
-    const destino = ev.target as HTMLInputElement | HTMLSelectElement;
-    if (destino.tagName === "SELECT") {
-      if (destino.value) {
-        window.setTimeout(() => {
-          if (actual() === "interes") siguiente();
-        }, 250);
-      }
-    } else if ((destino as HTMLInputElement).type === "radio") {
+    const destino = ev.target as HTMLInputElement;
+    if (destino.type === "radio" && destino.checked) {
       window.setTimeout(() => {
-        if (actual() !== "consentimiento" && (destino as HTMLInputElement).checked) siguiente();
+        if (actual() !== "consentimiento") siguiente();
       }, 250);
     }
   });

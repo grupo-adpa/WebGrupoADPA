@@ -1,5 +1,6 @@
 import "./style.css";
 import "./efectos.css";
+import "./ilustraciones.css";
 import { initSignatureBackground } from "./signature-background";
 import {
   Smartphone,

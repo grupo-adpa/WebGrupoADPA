@@ -14,17 +14,17 @@ async function abrir(page: Page) {
 }
 
 async function llenarHastaConsentimiento(page: Page, forma = "WhatsApp") {
-  await formulario(page).locator("summary", { hasText: "Soporte técnico y asesoría" }).click();
-  await formulario(page).getByText("Soporte técnico de equipos", { exact: true }).click();
   await formulario(page).getByLabel("Nombre", { exact: true }).fill("Ana Prueba");
   await page.keyboard.press("Enter");
+  await formulario(page).getByLabel("Ciudad", { exact: true }).fill("Tegucigalpa");
+  await page.keyboard.press("Enter");
+  await formulario(page).locator("summary", { hasText: "Soporte técnico y asesoría" }).click();
+  await formulario(page).getByText("Soporte técnico de equipos", { exact: true }).click();
+  await expect(formulario(page).getByRole("button", { name: "Continuar" })).toBeVisible();
+  await formulario(page).getByRole("button", { name: "Continuar" }).click();
   await formulario(page).getByLabel("Teléfono de ocho dígitos").fill("99990002");
   await page.keyboard.press("Enter");
   await formulario(page).getByText(forma, { exact: true }).click();
-  await expect(formulario(page).getByLabel("Ciudad", { exact: true })).toBeVisible();
-  await formulario(page).getByRole("button", { name: "Continuar" }).click();
-  await expect(formulario(page).getByLabel("Mensaje", { exact: true })).toBeVisible();
-  await formulario(page).getByRole("button", { name: "Continuar" }).click();
   await expect(formulario(page).getByLabel(/Acepto que Grupo ADPA/)).toBeVisible();
 }
 
@@ -50,6 +50,7 @@ test("envío completo: se muestra recibido solo con 201 y el cuerpo cumple el co
     forma_contacto: "whatsapp",
     interes: "soporte_tecnico",
     servicio: "Soporte técnico de equipos",
+    ciudad: "Tegucigalpa",
     consentimiento: { aceptado: true, version_aviso: "2026-11-adpa" },
     origen: { formulario: "contacto" },
     sitio_web: "",
@@ -64,10 +65,13 @@ test("teléfono incompleto: no avanza y explica qué falta", async ({ page }) =>
     await ruta.fulfill({ status: 201, contentType: "application/json", body: "{}" });
   });
   await abrir(page);
-  await formulario(page).locator("summary", { hasText: "Construcción y remodelación" }).click();
-  await formulario(page).getByText("Pintura", { exact: true }).click();
   await formulario(page).getByLabel("Nombre", { exact: true }).fill("Ana Prueba");
   await page.keyboard.press("Enter");
+  await formulario(page).getByLabel("Ciudad", { exact: true }).fill("Tegucigalpa");
+  await page.keyboard.press("Enter");
+  await formulario(page).locator("summary", { hasText: "Construcción y remodelación" }).click();
+  await formulario(page).getByText("Pintura", { exact: true }).click();
+  await formulario(page).getByRole("button", { name: "Continuar" }).click();
   await formulario(page).getByLabel("Teléfono de ocho dígitos").fill("9999");
   await page.keyboard.press("Enter");
   await expect(formulario(page).getByText("Escribe los 8 dígitos de tu teléfono.")).toBeVisible();

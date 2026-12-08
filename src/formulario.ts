@@ -12,6 +12,7 @@ type Datos = {
   forma: string;
   correo: string;
   ciudad: string;
+  departamento: string;
   mensaje: string;
   consentimiento: boolean;
   honeypot: string;
@@ -49,6 +50,7 @@ function leer(form: HTMLFormElement): Datos {
     forma: t("forma_contacto"),
     correo: t("correo"),
     ciudad: t("ciudad"),
+    departamento: t("departamento"),
     mensaje: t("mensaje"),
     consentimiento: fd.get("consentimiento") === "on",
     honeypot: t("sitio_web"),
@@ -60,9 +62,9 @@ function tieneControl(texto: string): boolean {
 }
 
 function secuencia(d: Datos): string[] {
-  const pasos = ["interes", "nombre", "telefono", "forma"];
+  const pasos = ["nombre", "ciudad", "interes", "mensaje", "telefono", "forma"];
   if (d.forma === "correo") pasos.push("correo");
-  pasos.push("ciudad", "mensaje", "consentimiento");
+  pasos.push("consentimiento");
   return pasos;
 }
 
@@ -85,7 +87,9 @@ function errorDe(paso: string, d: Datos): string | null {
         ? null
         : "Escribe un correo válido.";
     case "ciudad":
-      return d.ciudad.length <= 80 ? null : "La ciudad puede tener hasta 80 caracteres.";
+      return d.ciudad.length >= 2 && d.ciudad.length <= 80 && !tieneControl(d.ciudad)
+        ? null
+        : "Escribe la ciudad desde donde nos escribes (hasta 80 caracteres).";
     case "mensaje":
       return d.mensaje.length <= 1000 ? null : "El mensaje puede tener hasta 1000 caracteres.";
     case "consentimiento":
@@ -146,8 +150,18 @@ export function initFormulario(): void {
     formEl.querySelectorAll('[aria-invalid="true"]').forEach((el) => el.removeAttribute("aria-invalid"));
   }
 
+  function personalizar(nombre: string) {
+    const pregunta = formEl.querySelector<HTMLElement>("[data-pregunta-ciudad]");
+    if (pregunta) {
+      pregunta.textContent = nombre
+        ? `Mucho gusto, ${nombre}. ¿En qué ciudad nos escribes?`
+        : "¿En qué ciudad nos escribes?";
+    }
+  }
+
   function mostrar(enfocar: boolean) {
     const seq = secuencia(leer(formEl));
+    personalizar(leer(formEl).nombre.split(" ")[0] ?? "");
     if (indice > seq.length - 1) indice = seq.length - 1;
     const nombre = seq[indice];
     pasos.forEach((p) => {
@@ -197,7 +211,8 @@ export function initFormulario(): void {
       sitio_web: d.honeypot,
     };
     if (d.correo) cuerpo.correo = d.correo;
-    if (d.ciudad) cuerpo.ciudad = d.ciudad;
+    cuerpo.ciudad = d.ciudad;
+    if (d.departamento) cuerpo.departamento = d.departamento;
     if (d.mensaje) cuerpo.mensaje = d.mensaje;
     return cuerpo;
   }

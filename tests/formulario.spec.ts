@@ -13,6 +13,12 @@ async function abrir(page: Page) {
   await page.locator("[data-formulario]").scrollIntoViewIfNeeded();
 }
 
+async function responderCaptcha(page: Page) {
+  const texto = (await formulario(page).locator("[data-captcha-pregunta]").textContent()) ?? "";
+  const [, a, b] = texto.match(/(\d+) \+ (\d+)/) ?? [];
+  await formulario(page).getByLabel("Respuesta de verificación").fill(String(Number(a) + Number(b)));
+}
+
 async function llenarHastaConsentimiento(page: Page, forma = "WhatsApp") {
   await formulario(page).getByLabel("Nombre", { exact: true }).fill("Ana Prueba");
   await page.keyboard.press("Enter");
@@ -41,6 +47,7 @@ test("envío completo: se muestra recibido solo con 201 y el cuerpo cumple el co
   await abrir(page);
   await llenarHastaConsentimiento(page);
   await formulario(page).getByLabel(/Acepto que Grupo ADPA/).check();
+  await responderCaptcha(page);
   await formulario(page).getByRole("button", { name: "Enviar solicitud" }).click();
   await expect(formulario(page).getByText("Recibimos tu solicitud")).toBeVisible();
   expect(cuerpo).toMatchObject({
@@ -99,6 +106,7 @@ test("error del servidor: no muestra recibido y conserva los datos", async ({ pa
   await abrir(page);
   await llenarHastaConsentimiento(page);
   await formulario(page).getByLabel(/Acepto que Grupo ADPA/).check();
+  await responderCaptcha(page);
   await formulario(page).getByRole("button", { name: "Enviar solicitud" }).click();
   await expect(formulario(page).getByText("No pudimos enviar tu solicitud")).toBeVisible();
   await expect(formulario(page).getByText("Recibimos tu solicitud")).toBeHidden();
@@ -117,6 +125,7 @@ test("límite de solicitudes muestra un mensaje específico", async ({ page }) =
   await abrir(page);
   await llenarHastaConsentimiento(page);
   await formulario(page).getByLabel(/Acepto que Grupo ADPA/).check();
+  await responderCaptcha(page);
   await formulario(page).getByRole("button", { name: "Enviar solicitud" }).click();
   await expect(formulario(page).getByText("Recibimos muchas solicitudes")).toBeVisible();
 });
@@ -129,11 +138,35 @@ test("el campo trampa queda fuera de la vista y no tiene foco", async ({ page })
   expect(caja === null || caja.x < 0 || caja.width < 2).toBeTruthy();
 });
 
-test("nombre y ciudad son opcionales: se pueden omitir", async ({ page }) => {
+test("la ciudad es opcional y el nombre obligatorio", async ({ page }) => {
   await abrir(page);
-  await expect(formulario(page).getByRole("button", { name: "Omitir" })).toBeVisible();
-  await formulario(page).getByRole("button", { name: "Omitir" }).click();
+  await formulario(page).getByRole("button", { name: "Continuar" }).click();
+  await expect(formulario(page).getByText("Escribe tu nombre para poder atenderte.")).toBeVisible();
+  await formulario(page).getByLabel("Nombre", { exact: true }).fill("Ana Prueba");
+  await page.keyboard.press("Enter");
   await expect(formulario(page).getByRole("button", { name: "Omitir" })).toBeVisible();
   await formulario(page).getByRole("button", { name: "Omitir" }).click();
   await expect(formulario(page).locator("summary", { hasText: "Construcción y remodelación" })).toBeVisible();
+});
+
+test("el nombre no acepta números ni símbolos", async ({ page }) => {
+  await abrir(page);
+  await formulario(page).getByLabel("Nombre", { exact: true }).fill("Bot 123");
+  await page.keyboard.press("Enter");
+  await expect(formulario(page).getByText("Escribe tu nombre con letras, sin números ni símbolos.")).toBeVisible();
+});
+
+test("una respuesta incorrecta en la verificación no envía", async ({ page }) => {
+  let enviado = false;
+  await page.route("**/api/leads", async (ruta) => {
+    enviado = true;
+    await ruta.fulfill({ status: 201, contentType: "application/json", body: "{}" });
+  });
+  await abrir(page);
+  await llenarHastaConsentimiento(page);
+  await formulario(page).getByLabel(/Acepto que Grupo ADPA/).check();
+  await formulario(page).getByLabel("Respuesta de verificación").fill("999");
+  await formulario(page).getByRole("button", { name: "Enviar solicitud" }).click();
+  await expect(formulario(page).getByText("La respuesta de verificación no es correcta.")).toBeVisible();
+  expect(enviado).toBe(false);
 });

@@ -14,6 +14,7 @@ type Datos = {
   ciudad: string;
   mensaje: string;
   consentimiento: boolean;
+  captcha: string;
   honeypot: string;
 };
 
@@ -51,12 +52,25 @@ function leer(form: HTMLFormElement): Datos {
     ciudad: t("ciudad"),
     mensaje: t("mensaje"),
     consentimiento: fd.get("consentimiento") === "on",
+    captcha: t("captcha"),
     honeypot: t("sitio_web"),
   };
 }
 
-function tieneControl(texto: string): boolean {
-  return [...texto].some((c) => c.charCodeAt(0) < 32 || c.charCodeAt(0) === 127);
+// Solo letras (con acentos), espacios, apóstrofes, puntos y guiones. Sin números: filtra bots simples.
+const SOLO_TEXTO = /^[\p{L}][\p{L}\s'.-]*$/u;
+const LETRAS = /\p{L}/u;
+
+function esTexto(valor: string): boolean {
+  return SOLO_TEXTO.test(valor) && [...valor].filter((c) => LETRAS.test(c)).length >= 2;
+}
+
+let capturaRespuesta = 0;
+
+function nuevaPregunta(): { texto: string; respuesta: number } {
+  const a = 2 + Math.floor(Math.random() * 8);
+  const b = 1 + Math.floor(Math.random() * 9);
+  return { texto: `¿Cuánto es ${a} + ${b}?`, respuesta: a + b };
 }
 
 function secuencia(d: Datos): string[] {
@@ -71,8 +85,9 @@ function errorDe(paso: string, d: Datos): string | null {
     case "interes":
       return d.servicio ? null : "Elige un servicio para continuar.";
     case "nombre":
-      return d.nombre && (d.nombre.length < 2 || d.nombre.length > 120 || tieneControl(d.nombre))
-        ? "Escribe tu nombre, entre 2 y 120 caracteres."
+      if (!d.nombre) return "Escribe tu nombre para poder atenderte.";
+      return d.nombre.length > 120 || !esTexto(d.nombre)
+        ? "Escribe tu nombre con letras, sin números ni símbolos."
         : null;
     case "telefono":
       return d.telefono.replace(/\D/g, "").length === 8
@@ -85,13 +100,14 @@ function errorDe(paso: string, d: Datos): string | null {
         ? null
         : "Escribe un correo válido.";
     case "ciudad":
-      return !d.ciudad || (d.ciudad.length <= 80 && !tieneControl(d.ciudad))
-        ? null
-        : "La ciudad puede tener hasta 80 caracteres.";
+      if (!d.ciudad) return null;
+      if (d.ciudad.length > 80) return "La ciudad puede tener hasta 80 caracteres.";
+      return esTexto(d.ciudad) ? null : "Escribe la ciudad con letras, sin números ni símbolos.";
     case "mensaje":
       return d.mensaje.length <= 1000 ? null : "El mensaje puede tener hasta 1000 caracteres.";
     case "consentimiento":
-      return d.consentimiento ? null : MENSAJES.consentimiento;
+      if (!d.consentimiento) return MENSAJES.consentimiento;
+      return d.captcha === String(capturaRespuesta) ? null : "La respuesta de verificación no es correcta.";
     default:
       return null;
   }
@@ -123,6 +139,10 @@ export function initFormulario(): void {
   const exito = root.querySelector<HTMLElement>("[data-exito]");
   const contadorMensaje = root.querySelector<HTMLElement>("[data-contador-mensaje]");
   const envioId = nuevoEnvioId();
+  const pregunta = nuevaPregunta();
+  capturaRespuesta = pregunta.respuesta;
+  const textoPregunta = root.querySelector<HTMLElement>("[data-captcha-pregunta]");
+  if (textoPregunta) textoPregunta.textContent = pregunta.texto;
   let indice = 0;
 
   const paso = (nombre: string) => pasos.find((p) => p.dataset.paso === nombre);
@@ -149,7 +169,7 @@ export function initFormulario(): void {
   }
 
   function etiquetaSiguiente(paso: string, d: Datos): string {
-    const opcional = (paso === "nombre" && !d.nombre) || (paso === "ciudad" && !d.ciudad);
+    const opcional = paso === "ciudad" && !d.ciudad;
     return opcional ? "Omitir" : "Continuar";
   }
 
@@ -207,7 +227,7 @@ export function initFormulario(): void {
     const cuerpo: Record<string, unknown> = {
       version: 1,
       envio_id: envioId,
-      ...(d.nombre ? { nombre: d.nombre } : {}),
+      nombre: d.nombre,
       telefono: `+504${d.telefono.replace(/\D/g, "")}`,
       forma_contacto: d.forma,
       interes: d.interes,

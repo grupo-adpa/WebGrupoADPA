@@ -99,6 +99,11 @@
 
     <fieldset class="formulario-paso" data-paso="consentimiento" hidden>
       <legend class="formulario-pregunta" tabindex="-1">Último paso</legend>
+      <div class="formulario-captcha">
+        <p class="formulario-captcha-pregunta" data-captcha-pregunta>¿Cuánto es 2 + 2?</p>
+        <label class="sr-only" for="formulario-captcha">Respuesta de verificación</label>
+        <input id="formulario-captcha" class="formulario-campo formulario-captcha-campo" name="captcha" type="text" inputmode="numeric" autocomplete="off" maxlength="3" placeholder="Tu respuesta">
+      </div>
       <label class="formulario-consentimiento">
         <input type="checkbox" name="consentimiento">
         <span>Acepto que Grupo ADPA use mis datos para responder esta solicitud, según el <a class="underline" href="/privacidad.html">aviso de privacidad</a>.</span>

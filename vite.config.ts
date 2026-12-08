@@ -22,6 +22,19 @@ const medicionFlag = process.env.MEDICION_ACTIVA;
 if (medicionFlag !== undefined && medicionFlag !== "true" && medicionFlag !== "false") {
   throw new Error("MEDICION_ACTIVA debe ser true o false");
 }
+const LAT = "14.1000833";
+const LNG = "-87.1935833";
+function mapaHtml(): string {
+  const clave = process.env.MAPS_API_KEY?.trim() ?? "";
+  const enlace = `https://www.google.com/maps/search/?api=1&query=${LAT},${LNG}`;
+  if (clave) {
+    // Imagen estática con el pin del color de marca (teal #4197ac). Requiere clave restringida a los dominios del sitio.
+    const src = `https://maps.googleapis.com/maps/api/staticmap?center=${LAT},${LNG}&zoom=17&size=800x450&scale=2&markers=color:0x4197ac|${LAT},${LNG}&key=${encodeURIComponent(clave)}`;
+    return `<a href="${enlace}" rel="noopener" target="_blank"><img class="mapa-marco" src="${src}" alt="Mapa de la ubicación de Grupo ADPA en Tegucigalpa" width="800" height="450" loading="lazy" /></a>`;
+  }
+  // Sin clave: mapa embebido de Google, con su pin estándar.
+  return `<iframe class="mapa-marco" title="Mapa de la ubicación de Grupo ADPA en Tegucigalpa" src="https://www.google.com/maps?q=${LAT},${LNG}&z=17&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>`;
+}
 const medicionActiva = medicionFlag === undefined ? site.MEDICION_ACTIVA : medicionFlag === "true";
 export default defineConfig({
   plugins: [
@@ -74,6 +87,7 @@ export default defineConfig({
           );
         const values: Record<string, string> = {
           MEDICION: medicionActiva ? "true" : "false",
+          MAPA: mapaHtml(),
           FORMULARIO: formularioActivo
             ? readFileSync("src/partials/formulario.html", "utf8").replace(
                 "__VERSION_AVISO__",

@@ -128,3 +128,12 @@ test("el campo trampa queda fuera de la vista y no tiene foco", async ({ page })
   const caja = await trampa.boundingBox();
   expect(caja === null || caja.x < 0 || caja.width < 2).toBeTruthy();
 });
+
+test("nombre y ciudad son opcionales: se pueden omitir", async ({ page }) => {
+  await abrir(page);
+  await expect(formulario(page).getByRole("button", { name: "Omitir" })).toBeVisible();
+  await formulario(page).getByRole("button", { name: "Omitir" }).click();
+  await expect(formulario(page).getByRole("button", { name: "Omitir" })).toBeVisible();
+  await formulario(page).getByRole("button", { name: "Omitir" }).click();
+  await expect(formulario(page).locator("summary", { hasText: "Construcción y remodelación" })).toBeVisible();
+});

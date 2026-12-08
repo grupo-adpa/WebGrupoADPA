@@ -1,19 +1,18 @@
 import { test, expect } from "@playwright/test";
 
-test("el mapa no se carga hasta pedirlo y muestra el punto de la ubicación", async ({ page }) => {
-  const externos: string[] = [];
-  page.on("request", (r) => {
-    if (!r.url().startsWith("http://127.0.0.1:4173")) externos.push(r.url());
-  });
+test("el mapa de ubicación se muestra siempre, sin pedirlo", async ({ page }) => {
   await page.goto("/contacto.html");
-  await expect(page.locator("iframe")).toHaveCount(0);
-  expect(externos).toEqual([]);
-  await page.getByRole("button", { name: "Mostrar mapa" }).click();
-  const marco = page.locator('iframe[title="Mapa de ubicación de Grupo ADPA en Tegucigalpa"]');
-  await expect(marco).toHaveAttribute("src", /google\.com\/maps\?q=14\.1000833,-87\.1935833/);
+  const mapa = page.locator(".mapa iframe, .mapa img");
+  await expect(mapa).toHaveCount(1);
+  await expect(mapa).toBeVisible();
+  const src = (await mapa.getAttribute("src")) ?? "";
+  expect(src).toContain("14.1000833");
+  expect(src).toContain("-87.1935833");
 });
 
-test("la política permite solo Google Maps como marco", async ({ request }) => {
+test("la política permite solo Google Maps como marco e imagen", async ({ request }) => {
   const respuesta = await request.get("/contacto.html");
-  expect(respuesta.headers()["content-security-policy"]).toContain("frame-src https://www.google.com");
+  const csp = respuesta.headers()["content-security-policy"];
+  expect(csp).toContain("frame-src https://www.google.com");
+  expect(csp).toContain("img-src 'self' https://maps.googleapis.com");
 });

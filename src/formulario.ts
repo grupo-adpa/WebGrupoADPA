@@ -12,7 +12,6 @@ type Datos = {
   forma: string;
   correo: string;
   ciudad: string;
-  departamento: string;
   mensaje: string;
   consentimiento: boolean;
   honeypot: string;
@@ -50,7 +49,6 @@ function leer(form: HTMLFormElement): Datos {
     forma: t("forma_contacto"),
     correo: t("correo"),
     ciudad: t("ciudad"),
-    departamento: t("departamento"),
     mensaje: t("mensaje"),
     consentimiento: fd.get("consentimiento") === "on",
     honeypot: t("sitio_web"),
@@ -73,7 +71,7 @@ function errorDe(paso: string, d: Datos): string | null {
     case "interes":
       return d.servicio ? null : "Elige un servicio para continuar.";
     case "nombre":
-      return d.nombre.length < 2 || d.nombre.length > 120 || tieneControl(d.nombre)
+      return d.nombre && (d.nombre.length < 2 || d.nombre.length > 120 || tieneControl(d.nombre))
         ? "Escribe tu nombre, entre 2 y 120 caracteres."
         : null;
     case "telefono":
@@ -87,9 +85,9 @@ function errorDe(paso: string, d: Datos): string | null {
         ? null
         : "Escribe un correo válido.";
     case "ciudad":
-      return d.ciudad.length >= 2 && d.ciudad.length <= 80 && !tieneControl(d.ciudad)
+      return !d.ciudad || (d.ciudad.length <= 80 && !tieneControl(d.ciudad))
         ? null
-        : "Escribe la ciudad desde donde nos escribes (hasta 80 caracteres).";
+        : "La ciudad puede tener hasta 80 caracteres.";
     case "mensaje":
       return d.mensaje.length <= 1000 ? null : "El mensaje puede tener hasta 1000 caracteres.";
     case "consentimiento":
@@ -150,6 +148,11 @@ export function initFormulario(): void {
     formEl.querySelectorAll('[aria-invalid="true"]').forEach((el) => el.removeAttribute("aria-invalid"));
   }
 
+  function etiquetaSiguiente(paso: string, d: Datos): string {
+    const opcional = (paso === "nombre" && !d.nombre) || (paso === "ciudad" && !d.ciudad);
+    return opcional ? "Omitir" : "Continuar";
+  }
+
   function personalizar(nombre: string) {
     const pregunta = formEl.querySelector<HTMLElement>("[data-pregunta-ciudad]");
     if (pregunta) {
@@ -171,7 +174,10 @@ export function initFormulario(): void {
     if (pasoActual) pasoActual.textContent = String(indice + 1);
     if (pasoTotal) pasoTotal.textContent = String(seq.length);
     if (btnAtras) btnAtras.hidden = indice === 0;
-    if (btnSiguiente) btnSiguiente.hidden = nombre === "consentimiento";
+    if (btnSiguiente) {
+      btnSiguiente.hidden = nombre === "consentimiento";
+      btnSiguiente.textContent = etiquetaSiguiente(nombre, leer(formEl));
+    }
     if (btnEnviar) btnEnviar.hidden = nombre !== "consentimiento";
     if (enfocar) paso(nombre)?.querySelector<HTMLElement>("legend")?.focus();
   }
@@ -201,7 +207,7 @@ export function initFormulario(): void {
     const cuerpo: Record<string, unknown> = {
       version: 1,
       envio_id: envioId,
-      nombre: d.nombre,
+      ...(d.nombre ? { nombre: d.nombre } : {}),
       telefono: `+504${d.telefono.replace(/\D/g, "")}`,
       forma_contacto: d.forma,
       interes: d.interes,
@@ -211,8 +217,7 @@ export function initFormulario(): void {
       sitio_web: d.honeypot,
     };
     if (d.correo) cuerpo.correo = d.correo;
-    cuerpo.ciudad = d.ciudad;
-    if (d.departamento) cuerpo.departamento = d.departamento;
+    if (d.ciudad) cuerpo.ciudad = d.ciudad;
     if (d.mensaje) cuerpo.mensaje = d.mensaje;
     return cuerpo;
   }
@@ -268,6 +273,11 @@ export function initFormulario(): void {
   }
 
   btnSiguiente?.addEventListener("click", siguiente);
+  formEl.addEventListener("input", () => {
+    if (btnSiguiente && !btnSiguiente.hidden) {
+      btnSiguiente.textContent = etiquetaSiguiente(actual(), leer(formEl));
+    }
+  });
   btnAtras?.addEventListener("click", atras);
 
   formEl.addEventListener("change", (ev) => {

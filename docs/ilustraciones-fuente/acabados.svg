@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200"><style>.paint{transform-box:fill-box;transform-origin:left;animation:paint 5s ease-in-out infinite}@keyframes paint{0%{transform:scaleX(0)}75%,100%{transform:scaleX(1)}}.roll{animation:roll 5s ease-in-out infinite}@keyframes roll{0%{transform:translateX(0)}75%,100%{transform:translateX(150px)}}.fib{animation:fib 4s ease-in-out infinite}@keyframes fib{0%,100%{opacity:.3}50%{opacity:1}}@media (prefers-reduced-motion: reduce){*{animation:none!important}}</style>
+<rect width="320" height="200" fill="#12304c"/><rect x="0" y="178" width="320" height="22" fill="#092239"/>
+<rect x="40" y="34" width="170" height="144" fill="#092239" stroke="#4197ac" stroke-width="2"/>
+<rect class="paint" x="40" y="34" width="170" height="144" fill="#4197ac" opacity=".55"/>
+<g class="roll"><rect x="46" y="60" width="26" height="14" rx="4" fill="#c7f464"/><line x1="59" y1="60" x2="78" y2="22" stroke="#9ad3e0" stroke-width="3" stroke-linecap="round"/></g>
+<rect x="236" y="70" width="60" height="108" fill="#0c2a42" stroke="#9ad3e0" stroke-width="2"/>
+<line class="fib" x1="256" y1="70" x2="256" y2="178" stroke="#c9d8e2"/><line class="fib" x1="266" y1="70" x2="266" y2="178" stroke="#c9d8e2"/><line class="fib" x1="276" y1="70" x2="276" y2="178" stroke="#c9d8e2"/></svg>

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200"><style>.lock{transform-box:fill-box;transform-origin:center;animation:lock 4s ease-in-out infinite}@keyframes lock{0%,30%{transform:rotate(0)}50%,80%{transform:rotate(90deg)}100%{transform:rotate(0)}}.lt{animation:lt 3s steps(2) infinite}.d2{animation-delay:-1.5s}@keyframes lt{50%{opacity:.25}}.pulse{transform-box:fill-box;transform-origin:center;animation:pulse 2s ease-out infinite}@keyframes pulse{0%{transform:scale(.6);opacity:1}100%{transform:scale(2.4);opacity:0}}.flow{stroke-dasharray:4 8;animation:flow 1.6s linear infinite}@keyframes flow{to{stroke-dashoffset:-24}}@media (prefers-reduced-motion: reduce){*{animation:none!important}}</style>
+<rect width="320" height="200" fill="#12304c"/><rect x="0" y="178" width="320" height="22" fill="#092239"/>
+<path d="M90 176V100L160 44L230 100V176Z" fill="#092239" stroke="#4197ac" stroke-width="2.5"/>
+<rect x="108" y="110" width="24" height="22" fill="#12304c" stroke="#4197ac" stroke-width="2"/><rect class="lt" x="108" y="110" width="24" height="22" fill="#c7f464" opacity=".4"/>
+<rect x="188" y="110" width="24" height="22" fill="#12304c" stroke="#4197ac" stroke-width="2"/><rect class="lt d2" x="188" y="110" width="24" height="22" fill="#c7f464" opacity=".4"/>
+<rect x="148" y="130" width="24" height="46" fill="#4197ac"/><circle class="lock" cx="166" cy="152" r="4" fill="#c7f464"/>
+<circle cx="120" cy="72" r="4" fill="#c7f464"/><circle class="pulse" cx="120" cy="72" r="4" fill="none" stroke="#c7f464"/>
+<path class="flow" d="M230 92Q250 64 262 70" fill="none" stroke="#c7f464" stroke-width="2"/>
+<rect x="262" y="56" width="40" height="72" rx="8" fill="#092239" stroke="#4197ac" stroke-width="2"/>
+<rect class="lt" x="268" y="72" width="28" height="8" rx="2" fill="#c7f464"/><rect class="lt d2" x="268" y="88" width="28" height="8" rx="2" fill="#4197ac"/></svg>

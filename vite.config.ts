@@ -13,9 +13,54 @@ if (flag !== undefined && flag !== "true" && flag !== "false") {
   throw new Error("INVUE_ACTIVA debe ser true o false");
 }
 const invueActiva = flag === undefined ? site.INVUE_ACTIVA : flag === "true";
+const formFlag = process.env.FORMULARIO_ACTIVO;
+if (formFlag !== undefined && formFlag !== "true" && formFlag !== "false") {
+  throw new Error("FORMULARIO_ACTIVO debe ser true o false");
+}
+const formularioActivo = formFlag === undefined ? site.FORMULARIO_ACTIVO : formFlag === "true";
+const medicionFlag = process.env.MEDICION_ACTIVA;
+if (medicionFlag !== undefined && medicionFlag !== "true" && medicionFlag !== "false") {
+  throw new Error("MEDICION_ACTIVA debe ser true o false");
+}
+const LAT = "14.1000833";
+const LNG = "-87.1935833";
+function mapaHtml(): string {
+  const clave = process.env.MAPS_API_KEY?.trim() ?? "";
+  const enlace = `https://www.google.com/maps/search/?api=1&query=${LAT},${LNG}`;
+  if (clave) {
+    // Imagen estática con el pin del color de marca (teal #4197ac). Requiere clave restringida a los dominios del sitio.
+    const src = `https://maps.googleapis.com/maps/api/staticmap?center=${LAT},${LNG}&zoom=17&size=800x450&scale=2&markers=color:0x4197ac|${LAT},${LNG}&key=${encodeURIComponent(clave)}`;
+    return `<a href="${enlace}" rel="noopener" target="_blank"><img class="mapa-marco" src="${src}" alt="Mapa de la ubicación de Grupo ADPA en Tegucigalpa" width="800" height="450" loading="lazy" /></a>`;
+  }
+  // Sin clave: mapa embebido de Google, con su pin estándar.
+  return `<iframe class="mapa-marco" title="Mapa de la ubicación de Grupo ADPA en Tegucigalpa" src="https://www.google.com/maps?q=${LAT},${LNG}&z=17&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>`;
+}
+const medicionActiva = medicionFlag === undefined ? site.MEDICION_ACTIVA : medicionFlag === "true";
 export default defineConfig({
   plugins: [
     tailwindcss(),
+    {
+      // Solo desarrollo: responde 201 a /api/leads sin guardar nada. No existe en la compilación.
+      name: "leads-simulado",
+      apply: "serve",
+      configureServer(server) {
+        server.middlewares.use("/api/leads", (req, res) => {
+          if (req.method !== "POST") {
+            res.statusCode = 405;
+            res.end();
+            return;
+          }
+          let cuerpo = "";
+          req.on("data", (trozo: Buffer) => (cuerpo += trozo.toString()));
+          req.on("end", () => {
+            console.log("[leads-simulado] recibido (no se guarda):", cuerpo.slice(0, 300));
+            res.statusCode = 201;
+            res.setHeader("Content-Type", "application/json");
+            res.end(JSON.stringify({ id: crypto.randomUUID(), estado: "nuevo", simulado: true }));
+          });
+        });
+      },
+    },
     {
       name: "site-config",
       configResolved(config) {
@@ -42,7 +87,7 @@ export default defineConfig({
         this.emitFile({
           type: "asset",
           fileName: "sitemap.xml",
-          source: `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>${site.url}/</loc></url>${invueActiva ? `<url><loc>${site.url}/invue</loc></url>` : ""}</urlset>\n`,
+          source: `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>${site.url}/</loc></url><url><loc>${site.url}/contacto.html</loc></url>${invueActiva ? `<url><loc>${site.url}/invue</loc></url>` : ""}</urlset>\n`,
         });
       },
       async closeBundle() {
@@ -63,12 +108,17 @@ export default defineConfig({
             readFileSync("src/partials/footer.html", "utf8"),
           );
         const values: Record<string, string> = {
-          INVUE_NAV_DESKTOP: invueActiva
-            ? '<a class="dark-focus font-bold tracking-tight text-white hover:underline" href="/invue" aria-label="InVue, soluciones para comercios">InVue</a>'
+          MEDICION: medicionActiva ? "true" : "false",
+          MAPA: mapaHtml(),
+          FORMULARIO: formularioActivo
+            ? readFileSync("src/partials/formulario.html", "utf8").replace(
+                "__VERSION_AVISO__",
+                site.legal.privacyVersion,
+              )
             : "",
-          INVUE_NAV_MOBILE: invueActiva
-            ? '<a class="min-h-11 text-xl font-bold dark-focus text-white" href="/invue" aria-label="InVue, soluciones para comercios">InVue</a>'
-            : "",
+          // InVue fuera del menú hasta publicarlo; la página /invue sigue por URL cuando INVUE_ACTIVA=true.
+          INVUE_NAV_DESKTOP: "",
+          INVUE_NAV_MOBILE: "",
           INVUE_CARD: invueActiva
             ? '<a class="dark-focus flex items-center justify-between gap-4 rounded-3xl border border-white/20 bg-white/[.06] p-6 font-heading text-xl font-bold lg:col-span-2" href="/invue">Soluciones para comercios · InVue<i data-lucide="arrow-up-right" aria-hidden="true"></i></a>'
             : "",
@@ -97,6 +147,7 @@ export default defineConfig({
         "privacidad.html",
         "terminos.html",
         "404.html",
+        "contacto.html",
         ...(invueActiva ? ["invue.html"] : []),
       ],
     },

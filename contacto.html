@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="es-HN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Contacto | Grupo ADPA</title>
+    <meta
+      name="description"
+      content="Escríbenos a Grupo ADPA en Tegucigalpa: cuéntanos qué servicio necesitas y te respondemos por WhatsApp, llamada o correo."
+    />
+    <link rel="canonical" href="__SITE_URL__/contacto.html" />
+    <meta name="robots" content="index,follow" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_HN" />
+    <meta property="og:title" content="Contacto | Grupo ADPA" />
+    <meta
+      property="og:description"
+      content="Escríbenos a Grupo ADPA en Tegucigalpa: cuéntanos qué servicio necesitas."
+    />
+    <meta property="og:url" content="__SITE_URL__/contacto.html" />
+    <meta property="og:image" content="__SITE_URL__/og-grupoadpa.png" />
+    <meta property="og:image:alt" content="Grupo ADPA" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="__SITE_URL__/og-grupoadpa.png" />
+    <link rel="icon" href="/favicon.ico" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/brand/icono-32.png" />
+    <link rel="apple-touch-icon" href="/brand/apple-touch-icon.png" />
+    <script type="module" src="/src/main.ts"></script>
+  </head>
+  <body data-medicion="__MEDICION__">
+    <div class="absolute inset-x-0 top-0 z-20 text-white">__NAV__</div>
+    <main id="contenido">
+      <section class="shell section-space pt-[140px]" aria-labelledby="contacto-titulo">
+        <p class="eyebrow text-acento">Contacto</p>
+        <h1 id="contacto-titulo" class="heading mt-4 max-w-[720px]">Hablemos de tu espacio</h1>
+        <p class="mt-6 max-w-[60ch] text-lg text-nube">
+          Cuéntanos qué necesitas. Te respondemos por el medio que elijas.
+        </p>
+        <div class="mt-12">__FORMULARIO__</div>
+      </section>
+
+      <section class="shell pb-16" aria-labelledby="otras-vias">
+        <h2 id="otras-vias" class="sr-only">Otras formas de escribirnos</h2>
+        <div class="grid gap-4 md:grid-cols-2">
+          <a class="flex items-center justify-between gap-4 rounded-3xl bg-superficie p-6 hover:bg-superficie-alta dark-focus" data-whatsapp="general" href="__WA_GENERAL__">
+            <span>
+              <span class="block text-lg font-bold">WhatsApp</span>
+              <span class="mt-1 block text-secundario">__WA_GENERAL_VISIBLE__</span>
+            </span>
+            <i data-lucide="arrow-up-right" aria-hidden="true"></i>
+          </a>
+          <a class="flex items-center justify-between gap-4 rounded-3xl bg-superficie p-6 hover:bg-superficie-alta dark-focus" data-email href="mailto:__EMAIL__">
+            <span>
+              <span class="block text-lg font-bold">Correo</span>
+              <span class="mt-1 block text-secundario">__EMAIL__</span>
+            </span>
+            <i data-lucide="arrow-up-right" aria-hidden="true"></i>
+          </a>
+        </div>
+      </section>
+
+      <section class="shell pb-[clamp(64px,8vw,112px)]" aria-labelledby="mapa-titulo">
+        <h2 id="mapa-titulo" class="heading">Dónde estamos</h2>
+        <p class="mt-6 text-lg text-nube">
+          Blvd Moraza, Edificio Los Jarros, 4to Nivel, Local 410. Tegucigalpa, Honduras.
+        </p>
+        <div class="mapa mt-8">__MAPA__</div>
+      </section>
+    </main>
+    __FOOTER__
+  </body>
+</html>

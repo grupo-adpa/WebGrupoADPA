@@ -46,7 +46,10 @@ for (const path of files.filter((path) => path.endsWith(".html"))) {
     if (node.content) visit(node.content);
   };
   visit(parse(await readFile(path, "utf8")));
-  assert.equal(links.length > 0, active, `${path}: enlaces InVue`);
+  // InVue sale del menú: con la bandera activa solo la portada enlaza a /invue.
+  if (!active) assert.equal(links.length, 0, `${path}: enlaces InVue`);
+  else if (path === "dist/index.html")
+    assert.ok(links.length > 0, `${path}: falta el enlace a InVue`);
 }
 console.log(
   `INVUE_ACTIVA=${expected}: página, archivos, enlaces y sitemap verificados.`,

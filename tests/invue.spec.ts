@@ -24,7 +24,7 @@ test("bandera InVue: rutas, sitemap y enlaces", async ({ page, request }) => {
   ]) {
     await page.goto(path);
     await expect(page.locator('a[href="/invue"]')).toHaveCount(
-      active ? (path === "/" ? 3 : 2) : 0,
+      active && path === "/" ? 1 : 0,
     );
   }
 });
@@ -125,13 +125,7 @@ test.describe("InVue activa", () => {
     page,
   }) => {
     await page.setViewportSize({ width: 360, height: 800 });
-    await page.goto("/");
-    await page.getByRole("button", { name: "Abrir menú" }).press("Enter");
-    const link = page
-      .getByRole("dialog")
-      .getByRole("link", { name: "Para comercios" });
-    await link.focus();
-    await page.keyboard.press("Enter");
+    await page.goto("/invue");
     await expect(page).toHaveURL("/invue");
     const open = page.getByRole("button", { name: "Abrir menú" });
     await open.press("Enter");

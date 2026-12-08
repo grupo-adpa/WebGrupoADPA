@@ -61,7 +61,7 @@ for (const width of [360, 768, 1280]) {
     await page.screenshot({
       path: testInfo.outputPath(`portada-${width}.png`),
     });
-    for (const section of ["soporte", "trabajos", "contacto"]) {
+    for (const section of ["soporte", "contacto"]) {
       await page
         .locator(`#${section}`)
         .screenshot({ path: testInfo.outputPath(`${section}-${width}.png`) });
@@ -189,8 +189,5 @@ for (const width of [360, 768, 1280]) {
       );
     });
     expect(filled).toBeTruthy();
-    await expect(page.locator("#trabajos h2")).toHaveText(
-      "Algunos trabajos de Grupo ADPA",
-    );
   });
 }

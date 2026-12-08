@@ -63,12 +63,9 @@ export default defineConfig({
             readFileSync("src/partials/footer.html", "utf8"),
           );
         const values: Record<string, string> = {
-          INVUE_NAV_DESKTOP: invueActiva
-            ? '<a class="dark-focus font-bold tracking-tight text-white hover:underline" href="/invue" aria-label="InVue, soluciones para comercios">InVue</a>'
-            : "",
-          INVUE_NAV_MOBILE: invueActiva
-            ? '<a class="min-h-11 text-xl font-bold dark-focus text-white" href="/invue" aria-label="InVue, soluciones para comercios">InVue</a>'
-            : "",
+          // InVue fuera del menú hasta publicarlo; la página /invue sigue por URL cuando INVUE_ACTIVA=true.
+          INVUE_NAV_DESKTOP: "",
+          INVUE_NAV_MOBILE: "",
           INVUE_CARD: invueActiva
             ? '<a class="dark-focus flex items-center justify-between gap-4 rounded-3xl border border-white/20 bg-white/[.06] p-6 font-heading text-xl font-bold lg:col-span-2" href="/invue">Soluciones para comercios · InVue<i data-lucide="arrow-up-right" aria-hidden="true"></i></a>'
             : "",

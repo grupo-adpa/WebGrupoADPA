@@ -19,6 +19,7 @@ export const site = {
     termsVersion: "2026-11-adpa-terminos",
   },
   FORMULARIO_ACTIVO: false,
+  MEDICION_ACTIVA: false,
   TERMINOS_ACTIVOS: false,
 } as const;
 export function whatsappUrl(

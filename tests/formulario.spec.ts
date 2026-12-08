@@ -14,7 +14,7 @@ async function abrir(page: Page) {
 }
 
 async function llenarHastaConsentimiento(page: Page, forma = "WhatsApp") {
-  await formulario(page).getByText("Soporte técnico y asesoramiento", { exact: true }).click();
+  await formulario(page).getByLabel("Servicio", { exact: true }).selectOption("Soporte técnico de equipos");
   await formulario(page).getByLabel("Nombre", { exact: true }).fill("Ana Prueba");
   await page.keyboard.press("Enter");
   await formulario(page).getByLabel("Teléfono de ocho dígitos").fill("99990002");
@@ -48,6 +48,7 @@ test("envío completo: se muestra recibido solo con 201 y el cuerpo cumple el co
     telefono: "+50499990002",
     forma_contacto: "whatsapp",
     interes: "soporte_tecnico",
+    servicio: "Soporte técnico de equipos",
     consentimiento: { aceptado: true, version_aviso: "2026-11-adpa" },
     origen: { formulario: "contacto" },
     sitio_web: "",
@@ -62,7 +63,7 @@ test("teléfono incompleto: no avanza y explica qué falta", async ({ page }) =>
     await ruta.fulfill({ status: 201, contentType: "application/json", body: "{}" });
   });
   await abrir(page);
-  await formulario(page).getByText("Construcción y remodelación", { exact: true }).click();
+  await formulario(page).getByLabel("Servicio", { exact: true }).selectOption("Pintura");
   await formulario(page).getByLabel("Nombre", { exact: true }).fill("Ana Prueba");
   await page.keyboard.press("Enter");
   await formulario(page).getByLabel("Teléfono de ocho dígitos").fill("9999");

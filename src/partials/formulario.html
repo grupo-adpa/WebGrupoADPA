@@ -5,12 +5,35 @@
     <div class="formulario-error" role="alert" data-error hidden></div>
 
     <fieldset class="formulario-paso" data-paso="interes">
-      <legend class="formulario-pregunta" tabindex="-1">¿Qué necesitas?</legend>
-      <div class="formulario-opciones">
-        <label class="formulario-opcion"><input type="radio" name="interes" value="construccion"><span>Construcción y remodelación</span></label>
-        <label class="formulario-opcion"><input type="radio" name="interes" value="soporte_tecnico"><span>Soporte técnico y asesoramiento</span></label>
-        <label class="formulario-opcion"><input type="radio" name="interes" value="otro"><span>Otra consulta</span></label>
-      </div>
+      <legend class="formulario-pregunta" tabindex="-1">¿Qué servicio te interesa?</legend>
+      <label class="sr-only" for="formulario-servicio">Servicio</label>
+      <select id="formulario-servicio" class="formulario-campo formulario-select" name="servicio">
+        <option value="">Elige un servicio</option>
+        <optgroup label="Construcción y remodelación" data-categoria="construccion">
+          <option>Pintura</option>
+          <option>Tabla yeso</option>
+          <option>Obra civil</option>
+          <option>Electricidad</option>
+          <option>Aire acondicionado</option>
+          <option>Muebles a medida</option>
+          <option>Limpieza de espacios</option>
+          <option>Fontanería</option>
+          <option>Revestimientos</option>
+        </optgroup>
+        <optgroup label="Soporte técnico y asesoramiento" data-categoria="soporte_tecnico">
+          <option>Alarmas y video seguridad</option>
+          <option>Soporte técnico de equipos</option>
+          <option>Asesoramientos</option>
+          <option>Equipos inteligentes</option>
+          <option>Equipos de conectividad</option>
+          <option>Instalación de software</option>
+          <option>Migración de datos</option>
+          <option>Equipos audiovisuales</option>
+        </optgroup>
+        <optgroup label="Otra" data-categoria="otro">
+          <option>Otra consulta</option>
+        </optgroup>
+      </select>
     </fieldset>
 
     <fieldset class="formulario-paso" data-paso="nombre" hidden>

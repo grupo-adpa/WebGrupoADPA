@@ -18,6 +18,11 @@ if (formFlag !== undefined && formFlag !== "true" && formFlag !== "false") {
   throw new Error("FORMULARIO_ACTIVO debe ser true o false");
 }
 const formularioActivo = formFlag === undefined ? site.FORMULARIO_ACTIVO : formFlag === "true";
+const medicionFlag = process.env.MEDICION_ACTIVA;
+if (medicionFlag !== undefined && medicionFlag !== "true" && medicionFlag !== "false") {
+  throw new Error("MEDICION_ACTIVA debe ser true o false");
+}
+const medicionActiva = medicionFlag === undefined ? site.MEDICION_ACTIVA : medicionFlag === "true";
 export default defineConfig({
   plugins: [
     tailwindcss(),
@@ -68,6 +73,7 @@ export default defineConfig({
             readFileSync("src/partials/footer.html", "utf8"),
           );
         const values: Record<string, string> = {
+          MEDICION: medicionActiva ? "true" : "false",
           FORMULARIO: formularioActivo
             ? readFileSync("src/partials/formulario.html", "utf8").replace(
                 "__VERSION_AVISO__",

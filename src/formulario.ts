@@ -6,6 +6,7 @@ const TIMEOUT_MS = 10000;
 
 type Datos = {
   interes: string;
+  servicio: string;
   nombre: string;
   telefono: string;
   forma: string;
@@ -38,8 +39,11 @@ const PASO_DE_CAMPO: Record<string, string> = {
 function leer(form: HTMLFormElement): Datos {
   const fd = new FormData(form);
   const t = (k: string) => String(fd.get(k) ?? "").trim();
+  const seleccion = form.querySelector<HTMLSelectElement>('select[name="servicio"]');
+  const grupo = seleccion?.selectedOptions[0]?.parentElement as HTMLOptGroupElement | null | undefined;
   return {
-    interes: t("interes"),
+    interes: grupo?.dataset.categoria ?? "",
+    servicio: t("servicio"),
     nombre: t("nombre"),
     telefono: t("telefono"),
     forma: t("forma_contacto"),
@@ -65,7 +69,7 @@ function secuencia(d: Datos): string[] {
 function errorDe(paso: string, d: Datos): string | null {
   switch (paso) {
     case "interes":
-      return d.interes ? null : "Elige una opción para continuar.";
+      return d.servicio ? null : "Elige un servicio para continuar.";
     case "nombre":
       return d.nombre.length < 2 || d.nombre.length > 120 || tieneControl(d.nombre)
         ? "Escribe tu nombre, entre 2 y 120 caracteres."
@@ -187,6 +191,7 @@ export function initFormulario(): void {
       telefono: `+504${d.telefono.replace(/\D/g, "")}`,
       forma_contacto: d.forma,
       interes: d.interes,
+      servicio: d.servicio,
       consentimiento: { aceptado: true, version_aviso: versionAviso },
       origen: { formulario: "contacto", pagina: location.pathname },
       sitio_web: d.honeypot,
@@ -251,10 +256,16 @@ export function initFormulario(): void {
   btnAtras?.addEventListener("click", atras);
 
   formEl.addEventListener("change", (ev) => {
-    const destino = ev.target as HTMLInputElement;
-    if (destino.type === "radio") {
+    const destino = ev.target as HTMLInputElement | HTMLSelectElement;
+    if (destino.tagName === "SELECT") {
+      if (destino.value) {
+        window.setTimeout(() => {
+          if (actual() === "interes") siguiente();
+        }, 250);
+      }
+    } else if ((destino as HTMLInputElement).type === "radio") {
       window.setTimeout(() => {
-        if (actual() !== "consentimiento" && destino.checked) siguiente();
+        if (actual() !== "consentimiento" && (destino as HTMLInputElement).checked) siguiente();
       }, 250);
     }
   });

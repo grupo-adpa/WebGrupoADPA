@@ -1,6 +1,7 @@
 import "./style.css";
 import "./efectos.css";
 import "./formulario.css";
+import { initMedicion } from "./medicion";
 import { initFormulario } from "./formulario";
 import "./ilustraciones.css";
 import { initSignatureBackground } from "./signature-background";
@@ -53,6 +54,7 @@ function initPasos() {
 document.documentElement.classList.add("js");
 initPasos();
 initFormulario();
+initMedicion(document.body.dataset.medicion === "true");
 createIcons({
   icons: {
     Smartphone,

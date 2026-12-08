@@ -1,0 +1,58 @@
+/* Efectos de interacción: una sola vez o al pasar el cursor. Sin bucles. */
+.js .pasos-linea {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -1.25rem;
+  height: 2px;
+  background: var(--adpa-cta);
+  transform-origin: left center;
+  transform: scaleX(0);
+  transition: transform 1.2s ease-out;
+}
+.js .pasos-wrap.en-vista .pasos-linea {
+  transform: scaleX(1);
+}
+.js .paso {
+  transform: translateY(12px);
+  transition: transform 0.4s ease-out;
+}
+.js .pasos-wrap.en-vista .paso {
+  transform: none;
+}
+.js .pasos-wrap.en-vista .paso:nth-child(2) { transition-delay: 0.15s; }
+.js .pasos-wrap.en-vista .paso:nth-child(3) { transition-delay: 0.3s; }
+.js .pasos-wrap.en-vista .paso:nth-child(4) { transition-delay: 0.45s; }
+.paso-num {
+  display: inline-block;
+}
+.js .pasos-wrap.en-vista .paso:nth-child(1) .paso-num { animation: latido 0.6s ease-out 0.4s 1 both; }
+.js .pasos-wrap.en-vista .paso:nth-child(2) .paso-num { animation: latido 0.6s ease-out 0.55s 1 both; }
+.js .pasos-wrap.en-vista .paso:nth-child(3) .paso-num { animation: latido 0.6s ease-out 0.7s 1 both; }
+.js .pasos-wrap.en-vista .paso:nth-child(4) .paso-num { animation: latido 0.6s ease-out 0.85s 1 both; }
+@keyframes latido {
+  0% { transform: scale(1); }
+  40% { transform: scale(1.18); }
+  100% { transform: scale(1); }
+}
+@media (hover: hover) and (pointer: fine) {
+  .tarjeta {
+    transition: transform 0.2s ease-out, box-shadow 0.2s ease-out;
+  }
+  .tarjeta:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 14px 30px -14px rgb(0 0 0 / 0.55);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pasos-linea,
+  .paso,
+  .paso-num,
+  .tarjeta {
+    transition: none !important;
+    animation: none !important;
+  }
+  .pasos-linea { transform: none; }
+  .paso { transform: none; }
+  .tarjeta:hover { transform: none; }
+}

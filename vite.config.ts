@@ -40,6 +40,28 @@ export default defineConfig({
   plugins: [
     tailwindcss(),
     {
+      // Solo desarrollo: responde 201 a /api/leads sin guardar nada. No existe en la compilación.
+      name: "leads-simulado",
+      apply: "serve",
+      configureServer(server) {
+        server.middlewares.use("/api/leads", (req, res) => {
+          if (req.method !== "POST") {
+            res.statusCode = 405;
+            res.end();
+            return;
+          }
+          let cuerpo = "";
+          req.on("data", (trozo: Buffer) => (cuerpo += trozo.toString()));
+          req.on("end", () => {
+            console.log("[leads-simulado] recibido (no se guarda):", cuerpo.slice(0, 300));
+            res.statusCode = 201;
+            res.setHeader("Content-Type", "application/json");
+            res.end(JSON.stringify({ id: crypto.randomUUID(), estado: "nuevo", simulado: true }));
+          });
+        });
+      },
+    },
+    {
       name: "site-config",
       configResolved(config) {
         isBuild = config.command === "build";

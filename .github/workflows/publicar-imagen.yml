@@ -1,0 +1,85 @@
+name: Publicar imagen de staging
+
+# Solo publica desde main y solo si el CI de ese commit terminó en verde. Mismo patrón que
+# publicar-imagenes.yml del monorepo gadpa-platform: no se dispara con pull_request.
+# La imagen de staging se construye sin producción: PUBLICAR=false, INVUE_ACTIVA=false y sin
+# MAPS_API_KEY (la clave de producción no entra en ninguna imagen de staging).
+on:
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: publicar-imagen
+  cancel-in-progress: false
+
+env:
+  REGISTRO: ghcr.io
+  PROPIETARIO: grupo-adpa
+  IMAGEN: gadpa-grupoadpa
+
+jobs:
+  publicar:
+    name: Publicar ${{ env.IMAGEN }}
+    if: >-
+      github.event.workflow_run.conclusion == 'success' &&
+      github.event.workflow_run.event == 'push' &&
+      github.event.workflow_run.head_branch == 'main' &&
+      github.event.workflow_run.head_repository.full_name == github.repository
+    runs-on: ubuntu-24.04
+    # Los secrets de firma viven en este environment, limitado a main (paso del responsable).
+    environment: publicacion
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.workflow_run.head_sha }}
+          persist-credentials: false
+
+      - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
+
+      - uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
+        with:
+          registry: ${{ env.REGISTRO }}
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Calcular la etiqueta corta
+        id: corta
+        env:
+          SHA_CI: ${{ github.event.workflow_run.head_sha }}
+        run: echo "sha=${SHA_CI::7}" >> "$GITHUB_OUTPUT"
+
+      - name: Construir y publicar la imagen
+        id: app
+        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
+        with:
+          context: .
+          build-args: |
+            PUBLICAR=false
+            INVUE_ACTIVA=false
+          push: true
+          tags: ${{ env.REGISTRO }}/${{ env.PROPIETARIO }}/${{ env.IMAGEN }}:sha-${{ steps.corta.outputs.sha }}
+
+      - name: Instalar cosign
+        uses: sigstore/cosign-installer@fb28c2b6339dcd94da6e4cbcbc5e888961f6f8c3 # v3.9.0
+
+      - name: Firmar la imagen con la llave de publicación
+        env:
+          COSIGN_PRIVATE_KEY: ${{ secrets.COSIGN_PRIVATE_KEY }}
+          COSIGN_PASSWORD: ${{ secrets.COSIGN_PASSWORD }}
+        run: cosign sign --yes --key env://COSIGN_PRIVATE_KEY --tlog-upload=false "${{ env.REGISTRO }}/${{ env.PROPIETARIO }}/${{ env.IMAGEN }}@${{ steps.app.outputs.digest }}"
+
+      - name: Registrar el digest
+        run: |
+          {
+            echo "### ${{ env.IMAGEN }}"
+            echo "- digest: \`${{ steps.app.outputs.digest }}\`"
+          } >> "$GITHUB_STEP_SUMMARY"

@@ -6,6 +6,7 @@ services:
     tmpfs:
       - /var/cache/nginx:uid=101,gid=101,mode=0755
       - /var/run:uid=101,gid=101,mode=0755
+      - /tmp
     cap_drop: [ALL]
     security_opt:
       - no-new-privileges:true
